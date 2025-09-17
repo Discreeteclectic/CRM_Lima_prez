@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lima AI CRM - Инвестиционная презентация</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Roboto', 'Segoe UI', sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        /* Навигация */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #5BA3D0;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4a4a;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .nav-links a:hover {
+            color: #5ba3d0;
+        }
+        
+        /* Слайды */
+        .slide {
+            min-height: 100vh;
+            padding: 100px 20px 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        /* Титульный слайд */
+        .title-slide {
+            background: linear-gradient(135deg, #ffffff 50%, #f0f4f8 50%);
+            text-align: center;
+        }
+        
+        .title-slide h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+        
+        .title-slide .subtitle {
+            font-size: 1.5rem;
+            color: #5ba3d0;
+            margin-bottom: 40px;
+        }
+        
+        .title-slide .tagline {
+            color: #5BA3D0;
+            font-size: 1.1rem;
+            margin: 40px 0;
+        }
+        
+        .title-slide .contacts {
+            margin-top: 50px;
+            color: #8e8e8e;
+            font-size: 1.2rem;
+        }
+        
+        /* Основные стили */
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #1a1a1a;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 40px;
+            background: #5ba3d0;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 30px 0 20px;
+            color: #333;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            color: #4a4a4a;
+            font-size: 1rem;
+        }
+        
+        /* Карточки с метриками */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .metric-card {
+            background: #f0f4f8;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .metric-card .value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #5ba3d0;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .metric-card .label {
+            color: #4a4a4a;
+            font-size: 0.95rem;
+        }
+        
+        /* Боксы с информацией */
+        .info-box {
+            background: #f0f4f8;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #5ba3d0;
+            margin: 20px 0;
+        }
+        
+        /* Таблицы */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background: #f0f4f8;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        /* Списки преимуществ */
+        .advantages-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+        
+        .advantages-list li {
+            padding: 15px 0;
+            padding-left: 40px;
+            position: relative;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .advantages-list li::before {
+            content: '✅';
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+        
+        /* Команда */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .team-member {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .team-member h4 {
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+        
+        .team-member .role {
+            color: #5ba3d0;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .team-member .experience {
+            color: #8e8e8e;
+            font-size: 0.9rem;
+        }
+        
+        /* Advisor */
+        .advisor-box {
+            background: #f0f4f8;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        
+        /* Скриншоты */
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .screenshot {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .screenshot:hover {
+            transform: scale(1.05);
+        }
+        
+        .screenshot img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .screenshot-title {
+            padding: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            background: #f0f4f8;
+        }
+        
+        /* Временный placeholder */
+        .placeholder {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e0e0e0 100%);
+            padding: 60px;
+            border-radius: 8px;
+            text-align: center;
+            color: #8e8e8e;
+            font-style: italic;
+            border: 2px dashed #d0d0d0;
+        }
+        
+        /* Кнопки */
+        .cta-button {
+            background: #5ba3d0;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .cta-button:hover {
+            background: #4890bc;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .title-slide h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+        }
+        
+        /* Финальный слайд */
+        .final-slide {
+            background: linear-gradient(135deg, #5ba3d0 0%, #f0f4f8 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .final-slide h2 {
+            color: white;
+            border: none;
+            padding-left: 0;
+        }
+        
+        .final-slide h2::before {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="nav-logo">LIMA AI CRM</div>
+            <div class="nav-links">
+                <a href="#problem">Проблема</a>
+                <a href="#solution">Решение</a>
+                <a href="#market">Рынок</a>
+                <a href="#competition">Конкуренты</a>
+                <a href="#business">Модель</a>
+                <a href="#traction">Трекшн</a>
+                <a href="#team">Команда</a>
+                <a href="#investment">Инвестиции</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Слайд 1: Титульный -->
+    <div class="slide title-slide">
+        <div class="slide-content">
+            <h1>Lima AI CRM</h1>
+            <div class="subtitle">Интеллектуальная CRM-система нового поколения для медицинских представителей</div>
+            <div class="tagline">
+                <strong>Революция в управлении взаимодействием с врачами через AI</strong><br>
+                ▶ AI-powered • Медицинская специализация • SaaS
+            </div>
+            <div class="contacts">
+                <strong>Lima Neo Techno 2025 г</strong><br><br>
+                📱 <strong>+998 90 176 44 47</strong><br>
+                ✈️ <strong>@PozdnyakovI</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Слайд 2: Проблема -->
+    <div class="slide" id="problem">
+        <div class="slide-content">
+            <h2>Проблема медицинских представителей</h2>
+            
+            <div class="info-box">
+                <h3>Ключевые болевые точки отрасли:</h3>
+                <p><strong>70%</strong> времени медпредов тратится на административную работу вместо общения с врачами</p>
+                <p><strong>35 часов</strong> в неделю уходит на ручное планирование маршрутов и подготовку отчетов</p>
+                <p><strong>45%</strong> потерь от неэффективного таргетирования и выбора врачей</p>
+                <p><strong>Отсутствие персонализации</strong> — только 15% коммуникаций релевантны для конкретного врача</p>
+            </div>
+            
+            <h3>Масштаб проблемы в цифрах:</h3>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="value">250 000</span>
+                    <span class="label">медпредставителей в России и СНГ</span>
+                </div>
+                <div class="metric-card">
+                    <span class="value">$12 млрд</span>
+                    <span class="label">ежегодные потери фармкомпаний от неэффективности</span>
+                </div>
+                <div class="metric-card">
+                    <span class="value">60%</span>
+                    <span class="label">текучка кадров из-за выгорания от рутины</span>
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px; font-style: italic; color: #8e8e8e;">
+                *Источники: PharmaData Research 2024, Отраслевой отчет AIPM
+            </p>
+        </div>
+    </div>
+
+    <!-- Слайд 3: Решение -->
+    <div class="slide" id="solution">
+        <div class="slide-content">
+            <h2>Lima AI CRM: Простые решения классической CRM с AI-модулем</h2>
+            
+            <h3>Классическая CRM + Искусственный интеллект = Эффективность</h3>
+            
+            <div class="info-box">
+                <h4>🎯 Базовый функционал:</h4>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>• <strong>Актуальные остатки</strong> — всегда знаете, что есть на складе</li>
+                    <li>• <strong>Создание заявки за 30 секунд</strong> — только большим пальцем правой руки</li>
+                    <li>• <strong>Аналитика по эффективности</strong> — оценка работы каждого медпреда</li>
+                    <li>• <strong>Прогнозирование потребностей</strong> — анализ спроса по регионам</li>
+                    <li>• <strong>Контроль исполнения</strong> — отслеживание статуса всех заявок</li>
+                </ul>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #5BA3D0 0%, #f0f4f8 100%); padding: 30px; border-radius: 8px; color: white; margin-top: 30px;">
+                <h4>🤖 AI-модуль: Голосовой помощник Lima</h4>
+                <p style="color: white; margin-top: 20px;"><strong>Что умеет AI-помощник:</strong></p>
+                <ul style="list-style: none; padding-left: 20px; color: white;">
+                    <li>✅ <strong>Создавать заявки голосом</strong> — просто расскажите, что нужно</li>
+                    <li>✅ <strong>Строить оптимальные маршруты</strong> — учитывает пробки и расписание врачей</li>
+                    <li>✅ <strong>Планировать визиты</strong> — автоматически распределяет встречи на неделю</li>
+                    <li>✅ <strong>Работать через Telegram</strong> — привычный интерфейс для всех</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Слайд 4: Рынок -->
+    <div class="slide" id="market">
+        <div class="slide-content">
+            <h2>Анализ рынка CRM для фармы в Узбекистане</h2>
+            
+            <h3>Структура рынка 2025</h3>
+            <table>
+                <tr>
+                    <th>Показатель</th>
+                    <th>Объем, USD</th>
+                    <th>Описание</th>
+                    <th>Потенциал Lima</th>
+                </tr>
+                <tr>
+                    <td><strong>TAM</strong></td>
+                    <td><strong>$20-40 млн</strong></td>
+                    <td>Все фармкомпании и аптечные сети при полном охвате CRM</td>
+                    <td>100% рынка</td>
+                </tr>
+                <tr>
+                    <td><strong>SAM</strong></td>
+                    <td><strong>$8-12 млн</strong></td>
+                    <td>Крупные и средние компании, готовые к внедрению в 2025</td>
+                    <td>~30% рынка</td>
+                </tr>
+                <tr>
+                    <td><strong>SOM</strong></td>
+                    <td><strong>$3-5 млн</strong></td>
+                    <td>Реально достижимый сегмент с текущими технологиями</td>
+                    <td>~15% рынка</td>
+                </tr>
+            </table>
+            
+            <h3>Ключевые инсайты рынка</h3>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="value">13%</span>
+                    <span class="label">Ежегодный рост фармрынка Узбекистана</span>
+                </div>
+                <div class="metric-card">
+                    <span class="value">30%</span>
+                    <span class="label">Доля Ташкента в цифровизации фармы</span>
+                </div>
+                <div class="metric-card">
+                    <span class="value">10-13%</span>
+                    <span class="label">Темп роста цифровизации ежегодно</span>
+                </div>
+                <div class="metric-card">
+                    <span class="value">$5 млн</span>
+                    <span class="label">Прогноз SOM к 2027 году</span>
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px; font-style: italic; color: #8e8e8e;">
+                *Источники: DeltaSwiss Research, TIHE Analytics, Proxima Research 2025
+            </p>
+        </div>
+    </div>
+
+    <!-- Слайд 5: Конкуренты -->
+    <div class="slide" id="competition">
+        <div class="slide-content">
+            <h2>Конкурентный анализ</h2>
+            
+            <h3>Сравнение с конкурентами:</h3>
+            <table>
+                <tr>
+                    <th>Параметр</th>
+                    <th>Lima AI CRM</th>
+                    <th>Proxima CRM</th>
+                    <th>Quadrasoft CRM</th>
+                </tr>
+                <tr>
+                    <td><strong>AI-функции</strong></td>
+                    <td>✅ Полноценный AI-ассистент</td>
+                    <td>⚠️ Ограниченные*</td>
+                    <td>❌ Отсутствуют</td>
+                </tr>
+                <tr>
+                    <td><strong>Локализация</strong></td>
+                    <td>✅ Полная</td>
+                    <td>✅ Есть</td>
+                    <td>✅ Есть</td>
+                </tr>
+                <tr>
+                    <td><strong>Время внедрения</strong></td>
+                    <td><strong>3 недели - 2 месяца</strong></td>
+                    <td>1-3 месяца</td>
+                    <td>1-3 месяца</td>
+                </tr>
+                <tr>
+                    <td><strong>Цена (базовая)</strong></td>
+                    <td><strong>$20/юзер</strong></td>
+                    <td>$40/юзер</td>
+                    <td>$25/юзер</td>
+                </tr>
+                <tr>
+                    <td><strong>Цена (расширенная)</strong></td>
+                    <td><strong>$25/юзер</strong></td>
+                    <td>$60/юзер</td>
+                    <td>$35/юзер</td>
+                </tr>
+            </table>
+            <p style="font-size: 0.9rem; color: #8e8e8e; margin-top: 10px;">
+                *AI-ассистент в Proxima CRM только для обучения сотрудников работе с системой
+            </p>
+            
+            <h3>Уникальные преимущества Lima AI CRM:</h3>
+            <ul class="advantages-list">
+                <li><strong>Полноценный AI для бизнеса</strong> — возможность подавать заявки голосом и привычная форма работы через Telegram</li>
+                <li><strong>Лучшая цена среди AI-решений</strong> — в 2 раза дешевле Proxima при наличии реального AI</li>
+                <li><strong>Гибкое внедрение</strong> — от 3 недель для базовой конфигурации до 2 месяцев для полной кастомизации</li>
+                <li><strong>ROI 340%</strong> за первый год благодаря AI-автоматизации рутины</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Слайд 6: Бизнес-модель -->
+    <div class="slide" id="business">
+        <div class="slide-content">
+            <h2>Монетизация: SaaS-модель</h2>
+            
+            <h3>Тарифные планы Lima AI CRM:</h3>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h4>📱 Start</h4>
+                    <span class="value">$20</span>
+                    <span class="label">за пользователя/месяц</span>
+                    <ul style="list-style: none; text-align: left; margin-top: 15px; font-size: 0.9rem;">
+                        <li>• Небольшие группы до 30 пользователей</li>
+                        <li>• Базовый функционал + некоторый AI</li>
+                        <li>• Мобильное приложение</li>
+                    </ul>
+                </div>
+                <div class="metric-card">
+                    <h4>💼 Professional</h4>
+                    <span class="value">$25</span>
+                    <span class="label">за пользователя/месяц</span>
+                    <ul style="list-style: none; text-align: left; margin-top: 15px; font-size: 0.9rem;">
+                        <li>• От 30 пользователей</li>
+                        <li>• Полный AI-набор</li>
+                        <li>• API интеграции</li>
+                    </ul>
+                </div>
+                <div class="metric-card">
+                    <h4>🏢 Enterprise</h4>
+                    <span class="value">От $2000</span>
+                    <span class="label">в месяц</span>
+                    <ul style="list-style: none; text-align: left; margin-top: 15px; font-size: 0.9rem;">
+                        <li>• Неограниченно пользователей</li>
+                        <li>• Кастомизация</li>
+                        <li>• Dedicated support</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Unit Economics Lima AI CRM:</h3>
+            <div class="info-box">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                    <div><strong>CAC:</strong> $500</div>
+                    <div><strong>LTV:</strong> $2,400</div>
+                    <div><strong>LTV/CAC:</strong> 4.8x</div>
+                    <div><strong>Payback period:</strong> 6 месяцев</div>
+                    <div><strong>Gross margin:</strong> 75%</div>
+                    <div><strong>Churn rate:</strong> 12% годовых</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Слайд 7: Go-to-Market (PLACEHOLDER) -->
+    <div class="slide" id="gtm">
+        <div class="slide-content">
+            <h2>Go-to-Market стратегия</h2>
+            <div class="placeholder">
+                <h3>[ Слайд 7 в разработке ]</h3>
+                <p>Здесь будет стратегия выхода на рынок:</p>
+                <ul style="list-style: none; text-align: left; margin-top: 20px;">
+                    <li>• Поэтапный план захвата рынка</li>
+                    <li>• Каналы привлечения клиентов</li>
+                    <li>• Партнерская стратегия</li>
+                    <li>• География экспансии</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Слайд 8: Трекшн -->
+    <div class="slide" id="traction">
+        <div class="slide-content">
+            <h2>Lima сегодня это:</h2>
+            
+            <div class="info-box">
+                <h3>🏆 Победа в хакатоне в Самарканде</h3>
+                <p><strong>3-е место</strong> с идеей AI-ассистента для медпредов</p>
+                <p>Реальный голосовой помощник в профессиональной деятельности медпредов</p>
+            </div>
+            
+            <h3>📊 Текущие достижения:</h3>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="value">400+</span>
+                    <span class="label">активных лицензий медпредов и управленцев</span>
+                </div>
+                <div class="metric-card">
+                    <span class="value">$6,500</span>
+                    <span class="label">ежемесячный доход от CRM</span>
+                </div>
+                <div class="metric-card">
+                    <span class="value">4 месяца</span>
+                    <span class="label">положительный cash flow</span>
+                </div>
+            </div>
+            
+            <h3>🤝 Стратегическое партнерство:</h3>
+            <div class="info-box">
+                <p><strong>Fortius</strong> — дистрибьюторская компания</p>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>• Полный цикл услуг для клиентов</li>
+                    <li>• Синергия CRM + логистика</li>
+                    <li>• Потенциал +$3,500 от логистических услуг</li>
+                </ul>
+            </div>
+            
+            <h3>🚀 Новые источники дохода на горизонте:</h3>
+            <ul style="list-style: none; padding-left: 20px;">
+                <li>• Логистические услуги через партнерство с Fortius</li>
+                <li>• Экспансия в альтернативные сферы дистрибуции</li>
+                <li>• Дополнительные AI-модули для существующих клиентов</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Слайд 9: Команда -->
+    <div class="slide" id="team">
+        <div class="slide-content">
+            <h2>Команда экспертов</h2>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <h4>Иван Поздняков</h4>
+                    <div class="role">CEO & Product Manager</div>
+                    <div class="experience">
+                        Управление проектами с 2019 г<br>
+                        Expertise в фарм-индустрии<br>
+                        Визионер голосового AI для медпредов
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <h4>Алексей Адылшин</h4>
+                    <div class="role">CTO & DevOps Architect</div>
+                    <div class="experience">
+                        Backend разработка с 2005 г<br>
+                        19+ лет опыта в IT<br>
+                        Архитектор масштабируемых систем
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <h4>Вадим Муратов</h4>
+                    <div class="role">Tech Lead & Backend</div>
+                    <div class="experience">
+                        .NET Developer с 2018 г<br>
+                        Специализация на Enterprise решениях<br>
+                        Отвечает за AI-интеграции
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <h4>Анна Бирюкова</h4>
+                    <div class="role">Project Manager</div>
+                    <div class="experience">
+                        Project Management с 2024 г<br>
+                        Координация разработки<br>
+                        Работа с клиентами
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <h4>Ильяс Габбасов</h4>
+                    <div class="role">Frontend Developer</div>
+                    <div class="experience">
+                        Frontend разработка с 2015 г<br>
+                        9+ лет опыта в UX/UI<br>
+                        Создатель интуитивных интерфейсов
+                    </div>
+                </div>
+            </div>
+            
+            <div class="advisor-box">
+                <h3>🎯 Advisor:</h3>
+                <h4>Артем Панфёров</h4>
+                <p><strong>Founder of EndCode и AI LAB | Partner of Askabot</strong></p>
+                <p>Опыт работы Product Owner и бизнес-аналитиком в:</p>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>• <strong>Ozon</strong> — крупнейший e-commerce России</li>
+                    <li>• <strong>DNS</strong> — лидер электроники и бытовой техники</li>
+                    <li>• <strong>Азбука Вкуса</strong> — премиум ритейл</li>
+                </ul>
+                <p style="font-style: italic; margin-top: 15px;">Экспертиза в масштабировании IT-продуктов и AI-решениях для enterprise</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Слайд 10: Финансовая модель (PLACEHOLDER) -->
+    <div class="slide" id="finances">
+        <div class="slide-content">
+            <h2>Финансовая модель</h2>
+            <div class="placeholder">
+                <h3>[ Слайд 10 в разработке ]</h3>
+                <p>Здесь будет финансовая модель:</p>
+                <ul style="list-style: none; text-align: left; margin-top: 20px;">
+                    <li>• Текущие финансовые показатели</li>
+                    <li>• Прогноз роста на 3 года</li>
+                    <li>• Ключевые финансовые метрики</li>
+                    <li>• Точка безубыточности</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Слайд 11: Инвестиционный запрос -->
+    <div class="slide" id="investment">
+        <div class="slide-content">
+            <h2>Запрос к инвестору</h2>
+            
+            <h3 style="text-align: center; color: #5BA3D0;">Размер раунда: $200,000 (Pre-seed)</h3>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 40px;">
+                <strong>Цель: Ускоренное развитие, а не поддержание на плаву</strong>
+            </p>
+            
+            <div class="info-box">
+                <h3>Распределение инвестиций:</h3>
+                
+                <div style="margin-bottom: 25px;">
+                    <h4>1️⃣ Завершить AI-ассистент — $15,000 (4 месяца)</h4>
+                    <ul style="list-style: none; padding-left: 20px;">
+                        <li>• Полная интеграция с Telegram</li>
+                        <li>• Поддержка узбекского языка</li>
+                        <li>• Расширение AI-функционала</li>
+                        <li>• Новые возможности голосового ввода</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-bottom: 25px;">
+                    <h4>2️⃣ Усилить команду — $70,000 (12 месяцев)</h4>
+                    <ul style="list-style: none; padding-left: 20px;">
+                        <li>• Маркетолог и sales manager</li>
+                        <li>• Дополнительные разработчики</li>
+                        <li>• Техподдержка 24/7</li>
+                        <li>• Account manager для ключевых клиентов</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-bottom: 25px;">
+                    <h4>3️⃣ Разработать дистрибьюторский модуль — $15,000 (3 месяца)</h4>
+                    <ul style="list-style: none; padding-left: 20px;">
+                        <li>• Интерфейс для дистрибьюторов</li>
+                        <li>• Интеграция с логистикой Fortius</li>
+                        <li>• Автоматизация заказов и поставок</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-bottom: 25px;">
+                    <h4>4️⃣ Запуск масштабного маркетинга — $60,000</h4>
+                    <ul style="list-style: none; padding-left: 20px;">
+                        <li>• Контент-маркетинг и PR</li>
+                        <li>• Участие в отраслевых ивентах</li>
+                        <li>• Digital-реклама и лидогенерация</li>
+                        <li>• Работа с инфлюенсерами в фарме</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-bottom: 25px;">
+                    <h4>5️⃣ Построить систему продаж — $40,000</h4>
+                    <ul style="list-style: none; padding-left: 20px;">
+                        <li>• Внедрение sales CRM</li>
+                        <li>• Регламенты и скрипты продаж</li>
+                        <li>• Обучение и мотивация команды</li>
+                        <li>• Инструменты аналитики продаж</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3 style="text-align: center; margin-top: 40px;">Timeline: 12-18 месяцев</h3>
+        </div>
+    </div>
+
+    <!-- Слайд 12: Ключевые вехи -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Roadmap с инвестициями $200K</h2>
+            
+            <h3>Что мы достигнем за 18 месяцев:</h3>
+            
+            <div style="margin-bottom: 30px;">
+                <h4 style="color: #5BA3D0;">⚡ Q1 2025: Быстрый старт (1-3 месяца)</h4>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>✓ Запуск полнофункциональной CRM с AI-модулем</li>
+                    <li>✓ Интеграция с Telegram и голосовым помощником</li>
+                    <li>✓ 500+ активных пользователей</li>
+                </ul>
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+                <h4 style="color: #5BA3D0;">🚀 Q2 2025: AI Beta (4-6 месяцев)</h4>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>✓ Релиз AI-бета версии с полным функционалом</li>
+                    <li>✓ Поддержка узбекского языка</li>
+                    <li>✓ MRR $10,000+</li>
+                    <li>✓ Найм Head of Sales и Marketing Manager</li>
+                </ul>
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+                <h4 style="color: #5BA3D0;">📈 Q3-Q4 2025: Product-Market Fit (7-12 месяцев)</h4>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>✓ Подтвержденный Product-Market Fit</li>
+                    <li>✓ 1,000+ активных лицензий</li>
+                    <li>✓ MRR $25,000</li>
+                    <li>✓ Churn rate < 10%</li>
+                    <li>✓ Запуск цифрового маркетинга (LinkedIn, Google Ads)</li>
+                </ul>
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+                <h4 style="color: #5BA3D0;">💎 Q1-Q2 2026: Масштабирование (13-18 месяцев)</h4>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>✓ <strong>Series A Ready</strong> - готовность к следующему раунду</li>
+                    <li>✓ MRR $50,000+</li>
+                    <li>✓ ROI 80-200% для первых клиентов</li>
+                    <li>✓ LTV/CAC > 5x</li>
+                    <li>✓ Полная интеграция с ERP-системами (1C)</li>
+                    <li>✓ Команда 15+ человек</li>
+                </ul>
+            </div>
+            
+            <h3>Ключевые метрики успеха:</h3>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="value">10x</span>
+                    <span class="label">Рост MRR за 18 месяцев</span>
+                </div>
+                <div class="metric-card">
+                    <span class="value"><10%</span>
+                    <span class="label">Целевой Churn Rate</span>
+                </div>
+                <div class="metric-card">
+                    <span class="value">200%</span>
+                    <span class="label">ROI для клиентов</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Слайд 13: Почему Lima победит -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Герой готов к финальной битве</h2>
+            
+            <h3>Мы прошли полный путь и готовы к масштабированию</h3>
+            
+            <div style="margin-bottom: 30px;">
+                <h4>✅ Решили ключевые проблемы через опыт:</h4>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>• Сфокусировались на основном, отбросив лишнее</li>
+                    <li>• Сделали интеграцию с 1С своим преимуществом</li>
+                    <li>• Создали интуитивно понятный UX для работы одной рукой</li>
+                    <li>• Упростили метрики для понимания бизнесом</li>
+                </ul>
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+                <h4>💪 Три года испытаний сделали команду сильнее:</h4>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>• Знаем специфику фармы изнутри</li>
+                    <li>• Понимаем настоящие потребности медпредов</li>
+                    <li>• Умеем превращать сложности в простые решения</li>
+                    <li>• Учимся на ошибках и становимся лучше</li>
+                </ul>
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+                <h4>🚀 Уже есть готовые решения:</h4>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>• AI-ассистент работает и помогает пользователям</li>
+                    <li>• Быстрая интеграция с 1С за 3 недели</li>
+                    <li>• Готовы выходить на рынок дистрибьюторов</li>
+                    <li>• Партнёрские логистические услуги с Fortius</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <h4>🛡️ Уникальные барьеры для конкурентов:</h4>
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>• <strong>Экспертиза в фармацевтике</strong> — 3 года работы с медпредами</li>
+                    <li>• <strong>UX для мобильных сотрудников</strong> — Telegram + голос = простота</li>
+                    <li>• <strong>Гибкая аналитика под бизнес</strong> — не IT-метрики, а понятные KPI</li>
+                    <li>• <strong>Доверие медсообщества</strong> — 400+ активных пользователей</li>
+                </ul>
+            </div>
+            
+            <h3 style="text-align: center; color: #5BA3D0; margin-top: 40px;">
+                🎯 Нам нужен союзник — инвестор
+            </h3>
+            <p style="text-align: center; font-size: 1.2rem; margin-top: 20px;">
+                Чтобы масштабировать проверенное решение быстрее тех,<br>
+                кто только пытается повторять наши шаги
+            </p>
+        </div>
+    </div>
+
+    <!-- Слайд 14: Скриншоты продукта -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Lima AI CRM в действии</h2>
+            
+            <div class="screenshots-grid">
+                <div class="screenshot">
+                    <div style="background: #f8f9fa; height: 400px; display: flex; align-items: center; justify-content: center; color: #8e8e8e;">
+                        [Скриншот 1: Главная страница с заявками]
+                    </div>
+                    <div class="screenshot-title">Управление заявками</div>
+                </div>
+                
+                <div class="screenshot">
+                    <div style="background: #f8f9fa; height: 400px; display: flex; align-items: center; justify-content: center; color: #8e8e8e;">
+                        [Скриншот 2: Поиск аптек и ЛПУ]
+                    </div>
+                    <div class="screenshot-title">База аптек и медучреждений</div>
+                </div>
+                
+                <div class="screenshot">
+                    <div style="background: #f8f9fa; height: 400px; display: flex; align-items: center; justify-content: center; color: #8e8e8e;">
+                        [Скриншот 3: Мобильный интерфейс]
+                    </div>
+                    <div class="screenshot-title">Мобильное приложение</div>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">Ключевые возможности:</h3>
+            <div class="info-box">
+                <ul style="list-style: none; padding-left: 20px;">
+                    <li>✅ Создание заявки за 30 секунд одной рукой</li>
+                    <li>✅ Актуальная база аптек и ЛПУ по всему Узбекистану</li>
+                    <li>✅ Интеграция с 1С для синхронизации остатков</li>
+                    <li>✅ Голосовой ввод через Telegram</li>
+                    <li>✅ Аналитика и отчеты в реальном времени</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Слайд 15: Финальный -->
+    <div class="slide final-slide">
+        <div class="slide-content" style="text-align: center;">
+            <h2 style="color: white;">Давайте создадим будущее фармы вместе!</h2>
+            
+            <h3 style="color: white; margin: 40px 0;">Lima AI CRM</h3>
+            <p style="color: white; font-size: 1.2rem; margin-bottom: 50px;">
+                Простая CRM с умным AI-помощником
+            </p>
+            
+            <div style="font-size: 1.8rem; margin: 50px 0;">
+                <div style="margin-bottom: 20px;">📱 <strong>+998 90 176 44 47</strong></div>
+                <div>✈️ <strong>@PozdnyakovI</strong></div>
+            </div>
+            
+            <p style="margin-top: 50px; font-size: 1rem; opacity: 0.9;">
+                ▶ Присоединяйтесь к революции в управлении медицинскими представителями
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>
